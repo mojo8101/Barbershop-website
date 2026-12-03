@@ -35,7 +35,7 @@
 
 .calendar-nav-btn {
     border: none;
-    background-color: Var(--color-bg-dark);
+    background-color: var(--color-bg-dark);
     color: var(--color-text-light);
     padding: 10px 14px;
     border-radius: 10px;
@@ -184,7 +184,7 @@
     color: green;
 }
 
-.booking_message.error {
+.booking-message.error {
     color: var(--color-accent);
 }
 
@@ -193,7 +193,7 @@
         grid-template-columns: 1fr;
     }
 
-    .calendar-car,
+    .calendar-card,
     .booking-panel {
         padding: 18px;
     }

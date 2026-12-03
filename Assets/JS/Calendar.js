@@ -182,7 +182,7 @@ const renderTimeSlots = () =>{
     );
     const bookedForDay = bookedAppointments[selectedDate.key] || [];
     if (slots.length === 0) {
-        timeSlots.innerHTML = `<p class"selected-date-text">No appointments available for this date.</p>`
+        timeSlots.innerHTML = `<p class="selected-date-text">No appointments available for this date.</p>`;
         return;
     }
     for (let i = 0; i < slots.length; i++) {

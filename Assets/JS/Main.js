@@ -14,6 +14,9 @@ const heading = document.getElementById("heroHeading");
 const phoneLink = document.getElementById("phoneLink");
 const callBtn = document.getElementById("callBtn");
 const featureGrid = document.getElementById("featureGrid");
+const hoursList = document.getElementById("hoursList");
+const addressLink = document.getElementById("addressLink");
+const emailLink = document.getElementById("emailLink");
 // Add new DOM elements
 const heroSubtext = document.getElementById("heroSubtext");
 const ctaText = document.getElementById("ctaText");
@@ -23,7 +26,7 @@ const services = [
   {
     id: 1,
     title: "Classic Haircut",
-    image: "images/feature-1.jpg",
+    image: "Assets/images/feature-1.jpg",
     alt: "Classic haircut",
     text: "Timeless cuts with modern precision-tailored to your style",
     price: 25,
@@ -39,7 +42,7 @@ const services = [
   {
     id: 2,
     title: "Beard Trim",
-    image: "images/feature-4.jpeg",
+    image: "Assets/images/feature-4.jpeg",
     alt: "Beard trim",
     text: "Shape, line-up, and refine your beard for a clean finish.",
     price: 15,
@@ -55,7 +58,7 @@ const services = [
   {
     id: 3,
     title: "Straight Razor Shave",
-    image: "images/feature-3.jpg",
+    image: "Assets/images/feature-3.jpg",
     alt: "Straight razor shave",
     text: "Hot towel, smooth shave, and classic barbershop experience.",
     price: 30,
@@ -71,7 +74,7 @@ const services = [
   {
     id: 4,
     title: "Fade & Style",
-    image: "images/feature-2.jpg",
+    image: "Assets/images/feature-2.jpg",
     alt: "Fade haircut",
     text: "A clean fade with finishing detail for a sharp, modern look.",
     price: 35,
@@ -87,7 +90,7 @@ const services = [
   {
     id: 5,
     title: "Kids Cuts",
-    image: "images/feature-5.jpg",
+    image: "Assets/images/feature-5.jpg",
     alt: "Kids haircut",
     text: "Clean, comfortable haircut service for younger clients.",
     price: 20,
@@ -103,7 +106,7 @@ const services = [
   {
     id: 6,
     title: "Head Shave",
-    image: "images/images.jpeg",
+    image: "Assets/images/images.jpeg",
     alt: "Head shave",
     text: "Smooth head shave with classic barbershop treatment.",
     price: 28,
@@ -246,9 +249,11 @@ const toggleMobileMenu = () => {
   if (isMenuOpen === false) {
     mobileMenu.classList.add("is-open");
     isMenuOpen = true;
+    menuBtn?.setAttribute("aria-expanded", "true");
   } else {
     mobileMenu.classList.remove("is-open");
     isMenuOpen = false;
+    menuBtn?.setAttribute("aria-expanded", "false");
   }
 };
 // Close mobile menu (used when a link is clicked)
@@ -256,6 +261,7 @@ const closeMobileMenu = () => {
   if (!mobileMenu) return;
   mobileMenu.classList.remove("is-open");
   isMenuOpen = false;
+  menuBtn?.setAttribute("aria-expanded", "false");
 };
 // Reusable function with parameters (practice pattern)
 const updateHeadingText = (newText) => {
@@ -301,7 +307,7 @@ if (menuBtn) {
 if (mobileMenu) {
   mobileMenu.addEventListener("click", (event) => {
     // If they clicked an <a> inside the menu, close it
-    if (event.target.tagName === "a") {
+    if (event.target.closest("a")) {
       closeMobileMenu();
     }
   });
@@ -356,13 +362,6 @@ handleHeaderOnScroll();
     .join("");
     featureGrid.innerHTML = servicesHTML;
   };
-    services.forEach((service) => {
-        const card = document.createElement("article");
-        card.classList.add("feature-card");
-        card.innerHTML = ` <img src="${service.image}" alt="${service.title}" class="feature-img" /> <h3 class="feature-title">${service.title}</h3> <p class="feature-text">${service.text}</p> `;
-        featureGrid.appendChild(card);
-    });
-
 //Render features with map() (teaching)
 // const renderFeaturesMap = () => {
 //   const cardsHTML = services
@@ -399,7 +398,9 @@ const renderContactInfo = () => {
   }
   if (addressLink) {
     addressLink.textContent = shopInfo.address;
-    addressLink.href ="#";
+    addressLink.href = "https://www.google.com/maps/search/?api=1&query=123+Main+St,+Your+City";
+    addressLink.target = "_blank";
+    addressLink.rel = "noopener";
   }
   if (emailLink) {
     emailLink.textContent = shopInfo.email;
@@ -479,4 +480,3 @@ renderNavigation();
 renderHours();
 checkIfOpen();
 renderContactInfo();
-setupScrollShiftCards();
